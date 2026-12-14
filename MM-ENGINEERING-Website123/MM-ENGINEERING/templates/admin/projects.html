@@ -1,0 +1,51 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<h1 style="color: var(--navy); margin-top:0;">Project Portfolio</h1>
+
+<div class="panel">
+  <h2 style="margin-top:0;">Add Verified Project</h2>
+  <form method="POST" enctype="multipart/form-data" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="create_project">
+    <input name="title_en" placeholder="Project Title (EN)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <input name="title_ar" placeholder="Project Title (AR)" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <input name="category" placeholder="Category (e.g. Ship Repair)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <input name="completion_year" placeholder="Year (e.g. 2025)" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <textarea name="summary_en" placeholder="Summary (EN)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;"></textarea>
+    <textarea name="summary_ar" placeholder="Summary (AR)" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;"></textarea>
+    <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp" style="grid-column: 1 / -1;">
+    <button type="submit" class="btn-sm" style="grid-column: 1 / -1; justify-self: start;">Add Project</button>
+  </form>
+</div>
+
+<div class="panel">
+  <table>
+    <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for p in projects %}
+      <tr>
+        <td>{{ p.title_en }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ 'Published' if p.is_published else 'Hidden' }}</td>
+        <td style="display:flex; gap:8px;">
+          <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="toggle_project">
+            <input type="hidden" name="project_id" value="{{ p.id }}">
+            <button type="submit" class="btn-sm">Toggle</button>
+          </form>
+          <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="delete_project">
+            <input type="hidden" name="project_id" value="{{ p.id }}">
+            <button type="submit" class="btn-sm" data-confirm="Delete this project?">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No projects added yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

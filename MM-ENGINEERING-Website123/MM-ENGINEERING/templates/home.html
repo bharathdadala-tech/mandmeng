@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 1. Hero Carousel (7s auto-transition) -->
+<section id="heroCarousel" class="hero-section" aria-label="Featured Capabilities">
+  <div class="hero-slides">
+    {% for slide in slides %}
+    <div class="hero-slide {% if loop.first %}active{% endif %}">
+      <img src="{{ url_for('static', filename=slide.image_path) }}" alt="{{ slide.title_ar if lang == 'ar' else slide.title_en }}">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content-wrap" style="height: 100%; display: flex; align-items: center;">
+        <div class="hero-glass-panel">
+          <span class="eyebrow">{{ t['home_intro_eyebrow'] }}</span>
+          <h1 class="hero-title">{{ slide.title_ar if lang == 'ar' else slide.title_en }}</h1>
+          <p class="hero-desc">{{ slide.subtitle_ar if lang == 'ar' else slide.subtitle_en }}</p>
+          <div class="hero-actions">
+            <a href="{{ url_for('main.services') }}" class="btn btn-gold">{{ t['btn_explore_services'] }}</a>
+            <a href="{{ url_for('main.contact') }}" class="btn btn-outline-light">{{ t['btn_contact_us'] }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="hero-controls">
+    <div class="container hero-controls-inner">
+      <div class="hero-dots" role="tablist" aria-label="Slide indicators">
+        {% for slide in slides %}
+        <button type="button" class="hero-dot {% if loop.first %}active{% endif %}" aria-label="Slide {{ loop.index }}"></button>
+        {% endfor %}
+      </div>
+      <div class="hero-arrows">
+        <button type="button" id="heroPrev" class="hero-arrow" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" id="heroNext" class="hero-arrow" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Animated Company Statistics -->
+<section class="section section-light" style="padding-block: 36px;">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" data-count-target="10" data-count-suffix="+">{{ t['stat_experience_val'] }}</div>
+        <div class="stat-label">{{ t['stat_experience_label'] }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-count-target="2000" data-count-suffix=" m²">{{ t['stat_workshop_val'] }}</div>
+        <div class="stat-label">{{ t['stat_workshop_label'] }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-count-target="100">{{ t['stat_team_val'] }}</div>
+        <div class="stat-label">{{ t['stat_team_label'] }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ t['stat_support_val'] }}</div>
+        <div class="stat-label">{{ t['stat_support_label'] }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Company Introduction -->
+<section class="section">
+  <div class="container">
+    <div class="split-grid">
+      <div>
+        <span class="eyebrow">{{ t['home_intro_eyebrow'] }}</span>
+        <h2 class="section-title">{{ t['home_intro_title'] }}</h2>
+        <p>{{ t['home_intro_p1'] }}</p>
+        <p>{{ t['home_intro_p2'] }}</p>
+        <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="{{ url_for('main.about') }}" class="btn btn-navy">{{ t['btn_read_more'] }}</a>
+          <a href="{{ url_for('main.about') }}#facilities" class="btn btn-outline-navy">{{ t['btn_view_facilities'] }}</a>
+        </div>
+      </div>
+      <div class="media-frame" style="aspect-ratio: 16 / 10;">
+        <img src="{{ url_for('static', filename='images/hero-2.webp') }}" alt="M&amp;M Engineering Port of Fujairah Workshop" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. What We Do (6 Core Services) -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="eyebrow">{{ t['what_we_do_eyebrow'] }}</span>
+      <h2 class="section-title">{{ t['what_we_do_title'] }}</h2>
+      <p class="section-sub">{{ t['what_we_do_sub'] }}</p>
+    </div>
+
+    <div class="cards-grid-3">
+      {% set icon_map = {
+        'industry': 'fa-industry',
+        'cogs': 'fa-gears',
+        'crane': 'fa-truck-loading',
+        'ship': 'fa-ship',
+        'exchange': 'fa-arrows-rotate',
+        'anchor': 'fa-anchor'
+      } %}
+      {% for svc in services %}
+      <article class="service-card">
+        <div>
+          <div class="card-icon">
+            <i class="fa-solid {{ icon_map.get(svc.icon_name, 'fa-gear') }}" aria-hidden="true"></i>
+          </div>
+          <h3>{{ svc.title_ar if lang == 'ar' else svc.title_en }}</h3>
+          <p>{{ svc.summary_ar if lang == 'ar' else svc.summary_en }}</p>
+        </div>
+        <a href="{{ url_for('main.service_detail', slug=svc.category_slug) }}" class="card-link">
+          <span>{{ t['btn_view_details'] }}</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Why Choose M&M Engineering? -->
+<section class="section section-navy">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="eyebrow">{{ t['why_eyebrow'] }}</span>
+      <h2 class="section-title">{{ t['why_title'] }}</h2>
+      <p class="section-sub" style="color: rgba(255,255,255,0.84);">{{ t['why_sub'] }}</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card"><i class="fa-solid fa-users-gear"></i><h3>{{ t['why_1_title'] }}</h3><p>{{ t['why_1_desc'] }}</p></div>
+      <div class="why-card"><i class="fa-solid fa-award"></i><h3>{{ t['why_2_title'] }}</h3><p>{{ t['why_2_desc'] }}</p></div>
+      <div class="why-card"><i class="fa-solid fa-handshake"></i><h3>{{ t['why_3_title'] }}</h3><p>{{ t['why_3_desc'] }}</p></div>
+      <div class="why-card"><i class="fa-solid fa-shield-halved"></i><h3>{{ t['why_4_title'] }}</h3><p>{{ t['why_4_desc'] }}</p></div>
+      <div class="why-card"><i class="fa-solid fa-clock"></i><h3>{{ t['why_5_title'] }}</h3><p>{{ t['why_5_desc'] }}</p></div>
+      <div class="why-card"><i class="fa-solid fa-scale-balanced"></i><h3>{{ t['why_6_title'] }}</h3><p>{{ t['why_6_desc'] }}</p></div>
+      <div class="why-card"><i class="fa-solid fa-warehouse"></i><h3>{{ t['why_7_title'] }}</h3><p>{{ t['why_7_desc'] }}</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Certifications -->
+<section class="section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="eyebrow">{{ t['cert_eyebrow'] }}</span>
+      <h2 class="section-title">{{ t['cert_title'] }}</h2>
+      <p class="section-sub">{{ t['cert_sub'] }}</p>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card">
+        <img src="{{ url_for('static', filename='images/iso-9001.webp') }}" alt="ISO 9001:2015 Certificate — M&amp;M Engineering LLC" loading="lazy">
+        <h3>ISO 9001:2015</h3>
+        <p style="color: var(--grey); margin: 0;">Quality Management Systems (Cert No: AFU-1050)</p>
+      </div>
+      <div class="cert-card">
+        <img src="{{ url_for('static', filename='images/iso-45001.webp') }}" alt="ISO 45001:2018 Certificate — M&amp;M Engineering LLC" loading="lazy">
+        <h3>ISO 45001:2018</h3>
+        <p style="color: var(--grey); margin: 0;">Occupational Health &amp; Safety Management Systems (Cert No: AFU-3035)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Our Clients -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="eyebrow">{{ t['clients_eyebrow'] }}</span>
+      <h2 class="section-title">{{ t['clients_title'] }}</h2>
+      <p class="section-sub">{{ t['clients_sub'] }}</p>
+    </div>
+
+    <div class="clients-grid">
+      {% for client in clients %}
+      <div class="client-tile">
+        <img src="{{ url_for('static', filename=client.logo_path) }}" alt="{{ client.name }}" loading="lazy">
+        <span class="client-name-caption">{{ client.name }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 8. Online Enquiries -->
+<section class="section">
+  <div class="container">
+    <div class="split-grid">
+      <div>
+        <span class="eyebrow">{{ t['enquiry_eyebrow'] }}</span>
+        <h2 class="section-title">{{ t['enquiry_title'] }}</h2>
+        <p>{{ t['enquiry_sub'] }}</p>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+          <div><i class="fa-solid fa-location-dot" style="color: var(--gold);"></i> <strong>{{ t['address_label'] }}:</strong> {{ t['address_full'] }}</div>
+          <div><i class="fa-solid fa-phone" style="color: var(--gold);"></i> <strong>{{ t['phone_label'] }}:</strong> <a href="tel:+97192225360">+97192225360</a></div>
+          <div><i class="fa-solid fa-envelope" style="color: var(--gold);"></i> <strong>{{ t['email_label'] }}:</strong> <a href="mailto:technical@mandmengg.com">technical@mandmengg.com</a></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="enquiryForm" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="text" name="website_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="home_name">{{ t['form_name'] }} *</label>
+              <input class="form-control" id="home_name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="home_mobile">{{ t['form_mobile'] }} *</label>
+              <input class="form-control" id="home_mobile" name="mobile" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="home_email">{{ t['form_email'] }} *</label>
+              <input class="form-control" type="email" id="home_email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="home_subject">{{ t['form_subject'] }} *</label>
+              <input class="form-control" id="home_subject" name="subject" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="home_details">{{ t['form_details'] }} *</label>
+              <textarea class="form-control" id="home_details" name="details" required></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-gold">{{ t['btn_submit_enquiry'] }}</button>
+            </div>
+          </div>
+          <div id="enquiryAlert" class="alert" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

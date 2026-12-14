@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | M&amp;M Engineering LLC</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px;">
+  <div class="panel" style="width: 100%; max-width: 420px; border-top: 4px solid var(--gold);">
+    <h2 style="margin-top: 0; color: var(--navy);">M&amp;M Engineering LLC</h2>
+    <p style="color: var(--grey); margin-top: 0;">Administration Dashboard Sign In</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="flash-box" style="background: #fef2f2; color: #991b1b;">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div style="margin-bottom: 14px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Username or Email</label>
+        <input name="username" required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px;">
+      </div>
+      <div style="margin-bottom: 18px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Password</label>
+        <input type="password" name="password" required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px;">
+      </div>
+      <button type="submit" class="btn-sm" style="width:100%; padding: 11px; font-size: 0.95rem;">Sign In</button>
+    </form>
+  </div>
+</body>
+</html>

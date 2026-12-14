@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ t['nav_contact'] }} | {{ t['company_name'] }}{% endblock %}
+{% block content %}
+
+<section class="page-banner">
+  <div class="container">
+    <h1>{{ t['contact_title'] }}</h1>
+    <p>{{ t['contact_sub'] }}</p>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    <div class="split-grid" style="align-items: start;">
+      <!-- Contact Info + Map -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="form-card">
+          <span class="eyebrow">M&amp;M ENGINEERING LLC</span>
+          <h2 class="section-title" style="font-size: 1.5rem;">{{ t['footer_contact'] }}</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px;">
+            <div>
+              <strong><i class="fa-solid fa-location-dot" style="color: var(--gold);"></i> {{ t['address_label'] }}:</strong><br>
+              Road #1, PO Box #4253,<br>
+              Port of Fujairah (Inside),<br>
+              Fujairah, UAE
+            </div>
+            <div>
+              <strong><i class="fa-solid fa-phone" style="color: var(--gold);"></i> {{ t['phone_label'] }}:</strong><br>
+              <a href="tel:+97192225360" style="color: var(--corp-blue); font-weight: 600;">+97192225360</a>
+            </div>
+            <div>
+              <strong><i class="fa-solid fa-envelope" style="color: var(--gold);"></i> {{ t['email_label'] }}:</strong><br>
+              <a href="mailto:technical@mandmengg.com" style="color: var(--corp-blue); font-weight: 600;">technical@mandmengg.com</a>
+            </div>
+            <div>
+              <strong><i class="fa-solid fa-clock" style="color: var(--gold);"></i> {{ t['hours_label'] }}:</strong><br>
+              {{ t['hours_val'] }}
+            </div>
+          </div>
+        </div>
+
+        <div class="media-frame" style="height: 300px;">
+          <iframe
+            title="M&M Engineering LLC — Port of Fujairah Map"
+            width="100%"
+            height="100%"
+            style="border: 0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Port+of+Fujairah,+Fujairah,+UAE&output=embed">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Enquiry Form -->
+      <div class="form-card">
+        <span class="eyebrow">{{ t['enquiry_eyebrow'] }}</span>
+        <h2 class="section-title" style="font-size: 1.5rem;">{{ t['enquiry_title'] }}</h2>
+        <form id="enquiryForm" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="service_category" value="{{ prefill_service }}">
+          <input type="text" name="website_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="contact_name">{{ t['form_name'] }} *</label>
+              <input class="form-control" id="contact_name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact_mobile">{{ t['form_mobile'] }} *</label>
+              <input class="form-control" id="contact_mobile" name="mobile" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="contact_email">{{ t['form_email'] }} *</label>
+              <input class="form-control" type="email" id="contact_email" name="email" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="contact_subject">{{ t['form_subject'] }} *</label>
+              <input class="form-control" id="contact_subject" name="subject" value="{{ prefill_subject }}" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="contact_details">{{ t['form_details'] }} *</label>
+              <textarea class="form-control" id="contact_details" name="details" required></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-gold">{{ t['btn_submit_enquiry'] }}</button>
+            </div>
+          </div>
+          <div id="enquiryAlert" class="alert" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}{{ t['nav_about'] }} | {{ t['company_name'] }}{% endblock %}
+{% block content %}
+
+<section class="page-banner">
+  <div class="container">
+    <h1>{{ t['about_title'] }}</h1>
+    <p>{{ t['about_sub'] }}</p>
+  </div>
+</section>
+
+<!-- 1. About Us + Vision & Mission -->
+<section class="section">
+  <div class="container">
+    <div class="split-grid" style="margin-bottom: 48px;">
+      <div>
+        <span class="eyebrow">{{ t['home_intro_eyebrow'] }}</span>
+        <h2 class="section-title">{{ t['home_intro_title'] }}</h2>
+        <p>{{ t['home_intro_p1'] }}</p>
+        <p>{{ t['home_intro_p2'] }}</p>
+      </div>
+      <div class="media-frame" style="aspect-ratio: 16 / 10;">
+        <img src="{{ url_for('static', filename='images/hero-5.webp') }}" alt="Port of Fujairah Marine Operations">
+      </div>
+    </div>
+
+    <div class="cert-grid">
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-eye"></i></div>
+        <h3>{{ t['vision_title'] }}</h3>
+        <p style="margin: 0;">{{ t['vision_text'] }}</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>{{ t['mission_title'] }}</h3>
+        <p style="margin: 0;">{{ t['mission_text'] }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Our Five Values -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="eyebrow">M&amp;M ENGINEERING</span>
+      <h2 class="section-title">{{ t['values_title'] }}</h2>
+    </div>
+    <div class="why-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+        <h3>{{ t['val_1_title'] }}</h3>
+        <p style="margin:0;">{{ t['val_1_desc'] }}</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+        <h3>{{ t['val_2_title'] }}</h3>
+        <p style="margin:0;">{{ t['val_2_desc'] }}</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <h3>{{ t['val_3_title'] }}</h3>
+        <p style="margin:0;">{{ t['val_3_desc'] }}</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-people-group"></i></div>
+        <h3>{{ t['val_4_title'] }}</h3>
+        <p style="margin:0;">{{ t['val_4_desc'] }}</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+        <h3>{{ t['val_5_title'] }}</h3>
+        <p style="margin:0;">{{ t['val_5_desc'] }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MD's Message -->
+<section class="section">
+  <div class="container">
+    <div class="form-card" style="border-top: 4px solid var(--gold);">
+      <div class="split-grid" style="grid-template-columns: 220px 1fr;">
+        <div style="text-align: center;">
+          <img src="{{ url_for('static', filename='images/md-purushottam-dadala.webp') }}" alt="Purushottam Dadala — Managing Director" style="width: 185px; height: auto; border-radius: 12px; margin-inline: auto; border: 2px solid var(--gold);">
+          <h4 style="margin-top: 12px; margin-bottom: 4px;">{{ t['md_name'] }}</h4>
+          <p style="font-size: 0.85rem; color: var(--grey); margin: 0;">{{ t['md_role'] }}</p>
+        </div>
+        <div>
+          <span class="eyebrow">{{ t['md_title'] }}</span>
+          <blockquote style="margin: 0; font-size: 1.08rem; color: var(--navy); line-height: 1.8; border-inline-start: 3px solid var(--gold); padding-inline-start: 18px;">
+            "{{ t['md_quote'] }}"
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Facilities -->
+<section id="facilities" class="section section-light">
+  <div class="container">
+    <div class="split-grid">
+      <div class="media-frame" style="aspect-ratio: 16 / 10;">
+        <img src="{{ url_for('static', filename='images/hero-2.webp') }}" alt="M&amp;M Engineering 2,000 m² Workshop" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow">PORT OF FUJAIRAH</span>
+        <h2 class="section-title">{{ t['facilities_title'] }}</h2>
+        <p>{{ t['facilities_desc'] }}</p>
+        <ul class="service-checklist" style="grid-template-columns: 1fr;">
+          <li><i class="fa-solid fa-check-circle"></i> 2,000 m² Port-Side Engineering Workshop</li>
+          <li><i class="fa-solid fa-check-circle"></i> 100 Experienced Technical &amp; Mechanical Personnel</li>
+          <li><i class="fa-solid fa-check-circle"></i> Specialized Welding, Fabrication &amp; Machining Equipment</li>
+          <li><i class="fa-solid fa-check-circle"></i> 24/7 Mobilization for Berth &amp; Anchorage Works</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Projects -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="eyebrow">PORTFOLIO</span>
+      <h2 class="section-title">{{ t['projects_title'] }}</h2>
+    </div>
+    {% if projects %}
+    <div class="cards-grid-3">
+      {% for p in projects %}
+      <article class="service-card">
+        {% if p.image_path %}
+        <img src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.title_ar if lang == 'ar' else p.title_en }}" style="border-radius: 8px; margin-bottom: 14px; aspect-ratio: 16/10; object-fit: cover;">
+        {% endif %}
+        <span class="eyebrow">{{ p.category }} {% if p.completion_year %}• {{ p.completion_year }}{% endif %}</span>
+        <h3>{{ p.title_ar if lang == 'ar' else p.title_en }}</h3>
+        <p style="margin-bottom: 8px;">{{ p.summary_ar if lang == 'ar' else p.summary_en }}</p>
+        <small style="color: var(--grey);">{{ p.location_ar if lang == 'ar' else p.location_en }}</small>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="form-card" style="text-align: center; color: var(--grey);">
+      <i class="fa-solid fa-folder-open" style="font-size: 2rem; color: var(--gold); margin-bottom: 10px;"></i>
+      <p style="margin: 0;">{{ t['projects_empty'] }}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

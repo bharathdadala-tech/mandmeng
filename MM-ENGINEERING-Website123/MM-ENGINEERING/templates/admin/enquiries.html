@@ -1,0 +1,47 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<div class="admin-topbar">
+  <h1 style="margin:0; color: var(--navy);">Customer Enquiries</h1>
+  <form method="GET" style="display:flex; gap:8px; flex-wrap:wrap;">
+    <input name="q" value="{{ q }}" placeholder="Search name, email, subject..." style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px;">
+    <select name="status" style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px;">
+      <option value="">All Statuses</option>
+      {% for s in ['new', 'in_progress', 'resolved', 'archived'] %}
+      <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn-sm">Filter</button>
+  </form>
+</div>
+
+<div class="panel">
+  <table>
+    <thead><tr><th>ID</th><th>Date</th><th>Contact</th><th>Subject &amp; Details</th><th>Email</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for e in enquiries %}
+      <tr>
+        <td>#{{ e.id }}</td>
+        <td>{{ e.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td><strong>{{ e.name }}</strong><br>{{ e.mobile }}<br>{{ e.email }}</td>
+        <td><strong>{{ e.subject }}</strong><br><small>{{ e.details }}</small></td>
+        <td>{{ 'Sent' if e.email_sent else (e.email_error or 'Not sent') }}</td>
+        <td>
+          <form method="POST" style="display:flex; gap:6px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="enquiry_id" value="{{ e.id }}">
+            <select name="status" style="padding:5px; border:1px solid #cbd5e1; border-radius:4px;">
+              {% for s in ['new', 'in_progress', 'resolved', 'archived'] %}
+              <option value="{{ s }}" {% if e.status == s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn-sm">Save</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No matching enquiries found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

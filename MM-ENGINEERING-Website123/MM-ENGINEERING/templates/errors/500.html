@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}500 — Server Error | {{ t['company_name'] }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="text-align: center; padding-block: 60px;">
+    <h1 style="font-size: 3.5rem; color: var(--gold); margin-bottom: 10px;">500</h1>
+    <h2>Unexpected Server Error</h2>
+    <p style="color: var(--grey); margin-bottom: 24px;">Please try again or contact +97192225360 for urgent assistance.</p>
+    <a href="{{ url_for('main.home') }}" class="btn btn-navy">{{ t['nav_home'] }}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ t['nav_hseq'] }} | {{ t['company_name'] }}{% endblock %}
+{% block content %}
+
+<section class="page-banner">
+  <div class="container">
+    <h1>{{ t['hseq_title'] }}</h1>
+    <p>{{ t['hseq_sub'] }}</p>
+  </div>
+</section>
+
+<!-- HSE Policy + Signed Document -->
+<section class="section">
+  <div class="container">
+    <div class="split-grid">
+      <div>
+        <span class="eyebrow">HSEQ COMMITMENT</span>
+        <h2 class="section-title">{{ t['hseq_policy_title'] }}</h2>
+        <p>M&amp;M Engineering LLC ensures that all possible efforts are made in the interest of accident prevention in our office, work sites, workshops, and vessel operations. Our HSE program combines clear leadership by management with the active engagement of every employee.</p>
+        <ul class="service-checklist" style="grid-template-columns: 1fr;">
+          <li><i class="fa-solid fa-shield-halved"></i> Maintain work equipment in a safe state and provide safe systems of work.</li>
+          <li><i class="fa-solid fa-ban"></i> Prevent injury, occupational ill-health, environmental pollution, and property damage.</li>
+          <li><i class="fa-solid fa-recycle"></i> Minimize material consumption, promote reuse and recycling, and protect the marine environment.</li>
+          <li><i class="fa-solid fa-scale-balanced"></i> Full legal compliance with all applicable UAE and maritime HSE regulations.</li>
+        </ul>
+      </div>
+      <div class="media-frame" style="background: #fff; padding: 12px;">
+        <img src="{{ url_for('static', filename='images/hse-policy.webp') }}" alt="M&amp;M Engineering LLC Signed Health, Safety and Environment Policy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HSEQ Pillars -->
+<section class="section section-light">
+  <div class="container">
+    <div class="cards-grid-3">
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+        <h3>{{ t['hseq_impl_title'] }}</h3>
+        <p style="margin:0;">Establishing and maintaining a documented HSE Management System with clear procedures, resources, and top-management authorization.</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-sitemap"></i></div>
+        <h3>{{ t['hseq_ms_title'] }}</h3>
+        <p style="margin:0;">Integrated Quality (ISO 9001:2015) and Occupational Health &amp; Safety (ISO 45001:2018) frameworks audited periodically for suitability and effectiveness.</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h3>{{ t['hseq_risk_title'] }}</h3>
+        <p style="margin:0;">Systematic hazard identification, risk assessment, permit-to-work controls, and corrective action tracking before every offshore or workshop task.</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3>{{ t['hseq_train_title'] }}</h3>
+        <p style="margin:0;">Ongoing safety inductions, toolbox talks, hot-work and confined-space training, and technical competency verification for all personnel.</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-hard-hat"></i></div>
+        <h3>{{ t['hseq_safety_title'] }}</h3>
+        <p style="margin:0;">Zero-compromise PPE compliance, scaffolding inspection, lifting supervision, and emergency readiness across Port of Fujairah and anchorages.</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-leaf"></i></div>
+        <h3>{{ t['hseq_env_title'] }}</h3>
+        <p style="margin:0;">Pollution prevention, responsible waste segregation, hydro-blasting containment, and marine environmental stewardship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quality Management & Certificates -->
+<section class="section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="eyebrow">ISO 9001:2015 &amp; ISO 45001:2018</span>
+      <h2 class="section-title">{{ t['hseq_certs_title'] }}</h2>
+      <p class="section-sub">{{ t['hseq_qual_title'] }} — Audited by Quality Registrar Systems (QRS) for Ships &amp; Boats Repairing and Maintenance, Industrial Equipment Installation &amp; Maintenance, and Mechanical, Piping &amp; Structural Works.</p>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card">
+        <img src="{{ url_for('static', filename='images/iso-9001.webp') }}" alt="ISO 9001:2015 Certificate">
+        <h3>ISO 9001:2015 — Quality Management Systems</h3>
+        <a href="{{ url_for('static', filename='images/iso-9001.jpg') }}" download class="btn btn-outline-navy"><i class="fa-solid fa-download"></i> Download Certificate Image</a>
+      </div>
+      <div class="cert-card">
+        <img src="{{ url_for('static', filename='images/iso-45001.webp') }}" alt="ISO 45001:2018 Certificate">
+        <h3>ISO 45001:2018 — Occupational Health &amp; Safety</h3>
+        <a href="{{ url_for('static', filename='images/iso-45001.jpg') }}" download class="btn btn-outline-navy"><i class="fa-solid fa-download"></i> Download Certificate Image</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

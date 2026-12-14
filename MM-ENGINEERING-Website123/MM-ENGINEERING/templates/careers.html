@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}{{ t['nav_careers'] }} | {{ t['company_name'] }}{% endblock %}
+{% block content %}
+
+<section class="page-banner">
+  <div class="container">
+    <h1>{{ t['careers_title'] }}</h1>
+    <p>{{ t['careers_sub'] }}</p>
+  </div>
+</section>
+
+<!-- Culture, Development, EEO -->
+<section class="section">
+  <div class="container">
+    <div class="cards-grid-3">
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-people-group"></i></div>
+        <h3>{{ t['careers_culture_title'] }}</h3>
+        <p style="margin:0;">Guided by our core values of Safety, Constant Care, and One Family, we foster a collaborative workshop and marine site environment where technical skill is respected.</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>{{ t['careers_dev_title'] }}</h3>
+        <p style="margin:0;">Continuous hands-on exposure to marine propulsion, boiler overhauling, steel fabrication, and ISO-certified HSE training.</p>
+      </div>
+      <div class="service-card">
+        <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h3>{{ t['careers_eeo_title'] }}</h3>
+        <p style="margin:0;">M&amp;M Engineering LLC is an equal opportunity employer committed to fair recruitment based on merit, safety awareness, and technical capability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Current Vacancies -->
+<section class="section section-light">
+  <div class="container">
+    <span class="eyebrow">OPEN POSITIONS</span>
+    <h2 class="section-title">{{ t['careers_vacancies_title'] }}</h2>
+    <div class="cards-grid-3">
+      {% for v in vacancies %}
+      <article class="service-card">
+        <div>
+          <span class="eyebrow">{{ v.department_ar if lang == 'ar' else v.department_en }} • {{ v.employment_type }}</span>
+          <h3>{{ v.title_ar if lang == 'ar' else v.title_en }}</h3>
+          <p>{{ v.description_ar if lang == 'ar' else v.description_en }}</p>
+        </div>
+        <a href="#careerFormSection" onclick="document.getElementById('position_applied').value='{{ v.title_en }}'; document.getElementById('vacancy_id').value='{{ v.id }}';" class="btn btn-outline-navy">{{ t['btn_apply_now'] }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Career Application Form -->
+<section id="careerFormSection" class="section">
+  <div class="container" style="max-width: 820px;">
+    <div class="section-header-center">
+      <span class="eyebrow">JOIN OUR TEAM</span>
+      <h2 class="section-title">{{ t['careers_form_title'] }}</h2>
+    </div>
+
+    <div class="form-card">
+      <form id="careerForm" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" id="vacancy_id" name="vacancy_id" value="">
+        <input type="text" name="website_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="full_name">{{ t['form_name'] }} *</label>
+            <input class="form-control" id="full_name" name="full_name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="career_mobile">{{ t['form_mobile'] }} *</label>
+            <input class="form-control" id="career_mobile" name="mobile" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="career_email">{{ t['form_email'] }} *</label>
+            <input class="form-control" type="email" id="career_email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="position_applied">{{ t['form_position'] }} *</label>
+            <input class="form-control" id="position_applied" name="position_applied" value="{{ selected_position }}" required>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="career_subject">{{ t['form_subject'] }} *</label>
+            <input class="form-control" id="career_subject" name="subject" required>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="career_details">{{ t['form_details'] }} *</label>
+            <textarea class="form-control" id="career_details" name="details" required></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="resume">{{ t['form_resume'] }} *</label>
+            <input class="form-control" type="file" id="resume" name="resume" accept=".pdf,.docx" required style="padding: 8px;">
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-gold">{{ t['btn_submit_application'] }}</button>
+          </div>
+        </div>
+        <div id="careerAlert" class="alert" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

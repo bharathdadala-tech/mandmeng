@@ -1,0 +1,51 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<h1 style="color: var(--navy); margin-top:0;">Career Applications &amp; Vacancies</h1>
+
+<div class="panel">
+  <h2 style="margin-top:0;">Submitted Applications</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Applicant</th><th>Position</th><th>Resume</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for a in applications %}
+      <tr>
+        <td>{{ a.created_at.strftime('%Y-%m-%d') }}</td>
+        <td><strong>{{ a.full_name }}</strong><br>{{ a.mobile }} • {{ a.email }}</td>
+        <td>{{ a.position_applied }}<br><small>{{ a.subject }}</small></td>
+        <td><a href="{{ url_for('admin.download_resume', filename=a.resume_filename) }}" class="btn-sm btn-gold-sm">Download ({{ a.resume_original_name }})</a></td>
+        <td>
+          <form method="POST" style="display:flex; gap:6px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="update_application">
+            <input type="hidden" name="application_id" value="{{ a.id }}">
+            <select name="status" style="padding:5px; border:1px solid #cbd5e1; border-radius:4px;">
+              {% for s in ['received', 'shortlisted', 'interviewed', 'rejected'] %}
+              <option value="{{ s }}" {% if a.status == s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn-sm">Update</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No career applications received yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h2 style="margin-top:0;">Publish New Vacancy</h2>
+  <form method="POST" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="create_vacancy">
+    <input name="title_en" placeholder="Job Title (EN)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <input name="title_ar" placeholder="Job Title (AR)" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <input name="department_en" placeholder="Department (EN)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <input name="department_ar" placeholder="Department (AR)" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <textarea name="description_en" placeholder="Description (EN)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;"></textarea>
+    <textarea name="description_ar" placeholder="Description (AR)" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;"></textarea>
+    <button type="submit" class="btn-sm" style="grid-column: 1 / -1; justify-self: start;">Create Vacancy</button>
+  </form>
+</div>
+{% endblock %}

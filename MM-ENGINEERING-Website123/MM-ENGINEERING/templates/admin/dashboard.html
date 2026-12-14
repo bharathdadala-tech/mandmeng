@@ -1,0 +1,36 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<div class="admin-topbar">
+  <h1 style="margin:0; color: var(--navy);">Dashboard Overview</h1>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-val">{{ stats.total_enquiries }}</div><div class="kpi-lbl">Total Enquiries</div></div>
+  <div class="kpi-card"><div class="kpi-val">{{ stats.new_enquiries }}</div><div class="kpi-lbl">New Enquiries</div></div>
+  <div class="kpi-card"><div class="kpi-val">{{ stats.applications }}</div><div class="kpi-lbl">Career Applications</div></div>
+  <div class="kpi-card"><div class="kpi-val">{{ stats.active_vacancies }}</div><div class="kpi-lbl">Active Vacancies</div></div>
+  <div class="kpi-card"><div class="kpi-val">{{ stats.projects }}</div><div class="kpi-lbl">Portfolio Projects</div></div>
+  <div class="kpi-card"><div class="kpi-val">{{ stats.clients }}</div><div class="kpi-lbl">Client Logos</div></div>
+</div>
+
+<div class="panel">
+  <h2 style="margin-top:0;">Recent Enquiries</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Subject</th><th>Status</th><th>Email Delivery</th></tr></thead>
+    <tbody>
+      {% for e in recent_enquiries %}
+      <tr>
+        <td>{{ e.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ e.name }}</td>
+        <td>{{ e.email }}</td>
+        <td>{{ e.subject }}</td>
+        <td>{{ e.status }}</td>
+        <td>{{ 'Sent' if e.email_sent else 'Pending/Error' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No enquiries yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

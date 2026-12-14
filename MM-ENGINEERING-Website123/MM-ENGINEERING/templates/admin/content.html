@@ -1,0 +1,16 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<h1 style="color: var(--navy); margin-top:0;">Bilingual Website Content (EN / AR)</h1>
+{% for r in rows %}
+<div class="panel">
+  <form method="POST" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="key_name" value="{{ r.key_name }}">
+    <div style="grid-column: 1 / -1; font-weight:700; color: var(--navy);">{{ r.key_name }}</div>
+    <textarea name="text_en" rows="3" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">{{ r.text_en }}</textarea>
+    <textarea name="text_ar" rows="3" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;" dir="rtl">{{ r.text_ar }}</textarea>
+    <button type="submit" class="btn-sm" style="justify-self:start;">Save Bilingual Text</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

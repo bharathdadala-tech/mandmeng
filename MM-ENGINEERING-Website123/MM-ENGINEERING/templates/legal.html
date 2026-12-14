@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ t['footer_terms'] if legal_type == 'terms' else t['footer_privacy'] }} | {{ t['company_name'] }}{% endblock %}
+{% block content %}
+
+<section class="page-banner">
+  <div class="container">
+    <h1>{{ t['footer_terms'] if legal_type == 'terms' else t['footer_privacy'] }}</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width: 860px;">
+    {% if legal_type == 'terms' %}
+    <h2>Terms &amp; Conditions</h2>
+    <p>All marine, offshore, and industrial engineering services provided by M&amp;M Engineering LLC (Port of Fujairah, UAE) are governed by formal commercial quotations, purchase orders, and applicable UAE maritime and commercial laws.</p>
+    <p>Information published on this website is provided for general corporate reference. For binding technical specifications or urgent vessel repair mobilization, please contact our engineering desk at <a href="mailto:technical@mandmengg.com">technical@mandmengg.com</a> or <a href="tel:+97192225360">+97192225360</a>.</p>
+    {% else %}
+    <h2>Privacy Policy</h2>
+    <p>M&amp;M Engineering LLC respects your privacy. Information submitted through our online enquiry or career application forms (including contact details and resumes) is used solely to respond to your engineering request or evaluate your employment application.</p>
+    <p>We do not sell or distribute personal data to third parties. To request updates or deletion of submitted records, contact <a href="mailto:technical@mandmengg.com">technical@mandmengg.com</a>.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

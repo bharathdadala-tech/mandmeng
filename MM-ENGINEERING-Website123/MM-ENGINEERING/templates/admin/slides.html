@@ -1,0 +1,19 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<h1 style="color: var(--navy); margin-top:0;">Homepage Hero Slides</h1>
+{% for s in slides %}
+<div class="panel">
+  <form method="POST" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="slide_id" value="{{ s.id }}">
+    <div style="grid-column: 1 / -1; font-weight:700; color: var(--navy);">Slide #{{ s.sort_order }} ({{ s.image_path }})</div>
+    <input name="title_en" value="{{ s.title_en }}" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <input name="title_ar" value="{{ s.title_ar }}" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;" dir="rtl">
+    <textarea name="subtitle_en" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">{{ s.subtitle_en }}</textarea>
+    <textarea name="subtitle_ar" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;" dir="rtl">{{ s.subtitle_ar }}</textarea>
+    <label style="grid-column: 1 / -1;"><input type="checkbox" name="is_active" {% if s.is_active %}checked{% endif %}> Active</label>
+    <button type="submit" class="btn-sm" style="justify-self:start;">Save Slide</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}
